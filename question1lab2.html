@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form - Lab</title>
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(45deg, #4facfe 0%, #a155f7 50%, #f042ff 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 10px;
+      padding: 45px 35px 35px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid #d9d9d9;
+      padding-bottom: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .input-wrapper:focus-within {
+      border-bottom-color: #a155f7;
+    }
+
+    .input-wrapper svg {
+      width: 15px;
+      height: 15px;
+      fill: #adadad;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .input-wrapper input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #333333;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #adadad;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 25px;
+    }
+
+    .forgot-password a {
+      font-size: 11px;
+      color: #666666;
+      text-decoration: none;
+    }
+
+    .forgot-password a:hover {
+      color: #a155f7;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(to right, #38d3e8, #a855f7, #ec4899);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .login-btn:hover {
+      opacity: 0.9;
+    }
+
+    .social-section {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .social-text {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 15px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .social-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.08);
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+
+    .twitter {
+      background-color: #1da1f2;
+    }
+
+    .google {
+      background-color: #ea4335;
+    }
+
+    .signup-footer {
+      text-align: center;
+      margin-top: 55px;
+    }
+
+    .signup-footer p {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    .signup-footer a {
+      font-size: 11px;
+      font-weight: 600;
+      color: #333333;
+      text-decoration: none;
+    }
+
+    .signup-footer a:hover {
+      color: #a155f7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h2 class="login-title">Login</h2>
+
+    <form action="#" method="POST">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <input type="text" id="username" placeholder="Type your username" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          <input type="password" id="password" placeholder="Type your password" required>
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">LOGIN</button>
+    </form>
+
+    <div class="social-section">
+      <p class="social-text">Or Sign Up Using</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon facebook" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="#" class="social-icon twitter" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+        </a>
+        <a href="#" class="social-icon google" aria-label="Google">
+          <svg viewBox="0 0 24 24"><path d="M12.545 10.239v3.821h5.445c-.712 2.315-2.647 3.972-5.445 3.972a6.033 6.033 0 110-12.064c1.498 0 2.866.549 3.921 1.453l2.814-2.814A9.969 9.969 0 0012.545 2C7.021 2 2.543 6.477 2.543 12s4.478 10 10.002 10c8.396 0 10.249-7.85 9.426-11.748l-9.426-.013z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="signup-footer">
+      <p>Or Sign Up Using</p>
+      <a href="#">SIGN UP</a>
+    </div>
+  </div>
+
+</body>
+</html>

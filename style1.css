@@ -1,0 +1,188 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ecf0f1;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Main card */
+.card {
+    width: 350px;
+    max-width: 100%;
+
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #fff;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Top image area */
+.card-header {
+    height: 200px;
+}
+
+.card-header img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card text and author area */
+.card-content {
+    padding: 28px 30px 30px;
+}
+
+/* Title */
+.card-title {
+    min-height: 24px;
+    margin: 0;
+
+    color: #222;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Description */
+.card-excerpt {
+    min-height: 62px;
+    margin: 12px 0 20px;
+
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Description placeholder lines */
+.excerpt-line {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin-bottom: 8px;
+}
+
+.excerpt-line:nth-child(2) {
+    width: 90%;
+}
+
+.excerpt-line:nth-child(3) {
+    width: 70%;
+}
+
+/* Author row */
+.author {
+    display: flex;
+    align-items: center;
+}
+
+/* Circular profile image */
+.profile-img {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.profile-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Author name and date */
+.author-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+
+    margin-left: 10px;
+}
+
+.author-info strong,
+.author-info small {
+    display: block;
+}
+
+.author-info strong {
+    color: #222;
+    font-size: 14px;
+}
+
+.author-info small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* Animated grey background for placeholders */
+.animated-bg {
+    background-image: linear-gradient(
+        to right,
+        #f6f7f8 0%,
+        #edeef1 10%,
+        #f6f7f8 20%,
+        #f6f7f8 100%
+    );
+
+    background-size: 200% 100%;
+    animation: bgPos 1s linear infinite;
+}
+
+/* Rounded placeholder bars */
+.animated-bg-text {
+    display: block;
+    width: 100%;
+    height: 10px;
+
+    border-radius: 50px;
+    color: transparent;
+}
+
+/* Placeholder title size */
+.card-title.animated-bg-text {
+    width: 70%;
+    height: 20px;
+}
+
+/* Placeholder author name and date sizes */
+#author-name.animated-bg-text {
+    width: 90px;
+}
+
+#author-date.animated-bg-text {
+    width: 70px;
+    height: 8px;
+}
+
+/* Move the gradient to create the shimmer animation */
+@keyframes bgPos {
+    0% {
+        background-position: 50% 0;
+    }
+
+    100% {
+        background-position: -150% 0;
+    }
+}
+
+/* Respect devices that request less animation */
+@media (prefers-reduced-motion: reduce) {
+    .animated-bg {
+        animation: none;
+    }
+}
